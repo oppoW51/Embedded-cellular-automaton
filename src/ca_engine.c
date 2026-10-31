@@ -1,5 +1,7 @@
 #include "ca_engine.h"
+#include "ca_rules.h"
 #include <stdint.h>
+#include <string.h>
 
 #define HIGH 64
 #define LENGTH 128
@@ -25,4 +27,33 @@ uint8_t mask(uint32_t f[][WORDS], int y, int x) {
         m |= (get(f, ny, nx) << k);
     }
     return m;
+}
+
+void set(uint32_t f[][WORDS], int y, int x, uint8_t state) {
+    uint32_t bit = 1u << (31 - (x % 32));
+    if (state == 0) {
+        f[y][x/32] &= ~bit;
+    }
+    else {
+        f[y][x/32] |= bit;
+    }
+}
+
+uint8_t count(uint8_t m) {
+    uint8_t c = 0;
+    for (int i = 0; i < 8; ++i) {
+        c += (m >> i) & 1;
+    }
+    return c;
+}
+
+void step(Rule rule) {
+    for (int y = 0; y < HIGH; ++y) {
+        for (int x = 0; x < LENGTH; ++x) {
+            uint8_t m = mask(field, y, x);
+            uint32_t state = get(field, y, x);
+            set(next_field, y, x, rule(state, m));
+        }
+    }
+    memcpy(field, next_field, sizeof field);
 }
