@@ -2,8 +2,11 @@
 #define CA_ENGINE_H
 
 #include <stdint.h>
+#define HIGH 64
 #define LENGTH 128
 #define WORDS (LENGTH / 32)
+
+extern uint32_t field[HIGH][WORDS];
 
 typedef uint8_t (*Rule)(uint8_t state, uint8_t m);
 
