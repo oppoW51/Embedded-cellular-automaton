@@ -10,3 +10,7 @@ uint8_t game_of_life(uint8_t state, uint8_t m) {
         new_state = 1;
     return new_state;
 }
+
+uint8_t CA_1D(uint8_t k, uint8_t rule) {
+    return ((rule >> k) & 1u);
+}
