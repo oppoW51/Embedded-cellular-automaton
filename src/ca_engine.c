@@ -17,6 +17,8 @@ uint8_t get(uint32_t f[][WORDS], int y, int x) {
 static const int8_t dx[8] = {-1, 0, 1, -1, 1, -1, 0, 1};
 static const int8_t dy[8] = {-1, -1, -1, 0, 0, 1, 1, 1};
 
+static const int8_t dx_CA_1D[3] = {1, 0, -1};
+
 uint8_t mask(uint32_t f[][WORDS], int y, int x) {
     uint8_t m = 0;
     for (uint8_t k = 0; k < 8; ++k) {
@@ -56,4 +58,24 @@ void step(Rule rule) {
         }
     }
     memcpy(field, next_field, sizeof field);
+}
+
+uint8_t mask_CA_1D(uint32_t f[][WORDS], int y, int x) {
+    uint8_t m = 0;
+    for (uint8_t k = 0; k < 3; ++k) {
+        int nx = x + dx_CA_1D[k];
+        if (nx < 0 || nx >= LENGTH)
+            continue;
+        m |= (get(f, y, nx) << k);
+    }
+    return m;
+}
+
+void generate_CA_1D(uint8_t rule_number) {
+    for (int y = 0; y < HIGH - 1; ++y) {
+        for (int x = 0; x < LENGTH; ++x) {
+            uint8_t m = mask_CA_1D(field, y, x);
+            set(field, y+1, x, CA_1D(m, rule_number));
+        }
+    }
 }

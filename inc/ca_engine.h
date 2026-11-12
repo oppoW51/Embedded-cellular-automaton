@@ -15,6 +15,8 @@ uint8_t mask(uint32_t field[][WORDS], int y, int x);
 void set(uint32_t f[][WORDS], int y, int x, uint8_t state);
 uint8_t count(uint8_t m);
 void step(Rule rule);
+uint8_t mask_CA_1D(uint32_t f[][WORDS], int y, int x);
+void generate_CA_1D(uint8_t rule_number);
 
 
 #endif
