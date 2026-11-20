@@ -79,3 +79,12 @@ void generate_CA_1D(uint8_t rule_number) {
         }
     }
 }
+
+void init_1D_field(uint32_t f[][WORDS]) {
+    for (int y = 0; y < HIGH; ++y) {
+        for (int w = 0; w < WORDS; ++w) {
+            f[y][w] = 0;
+        }
+    }
+    set(f, 0, LENGTH / 2, 1);
+}
